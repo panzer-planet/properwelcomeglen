@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/history-hero.png';
+import farm from '../assets/history-farm.png';
+import sketch from '../assets/history-1.jpg';
+import oldPhoto from '../assets/history-2.png';
+
+const values = [
+  { title: 'Community Spirit', body: 'We believe in the strength of community. Together, we care for each other and our surroundings.' },
+  { title: 'Heritage and Tradition', body: 'We value our rich history and strive to preserve the legacy of Welcome Glen for future generations.' },
+  { title: 'Inclusivity and Support', body: 'Everyone is welcome at Welcome Glen. We foster an environment where all voices are heard and valued.' },
+];
+---
+<Base title="Our History | Welcome Glen" description="From a Cape Dutch farmstead built around 1810 to a restored community farmhouse: the story of Welcome Glen.">
+  <section class="hero short">
+    <Image src={hero} alt="The white Cape Dutch farmhouse on its green hillside, before restoration" loading="eager" widths={[800, 1280, 1920]} sizes="100vw" />
+    <div class="wrap">
+      <h1>Our History - The Story of Welcome Glen</h1>
+      <p>From farmland to family community, discover our journey.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <Image src={farm} alt="The restored Welcome Glen Farmhouse with its oak tree and front steps" widths={[480, 960]} sizes="(min-width: 60rem) 50vw, 100vw" />
+      <div>
+        <h2>From a Working Farm to a Living Community</h2>
+        <p>Welcome Glen began as fertile farmland, shaped by hard work, wide open spaces, and a deep love for the land.</p>
+        <p>Over time, that same land has grown into something even more special. A vibrant community where neighbours know each other by name, share stories over farmhouse teas, and gather to celebrate the seasons, traditions, and moments that make life meaningful.</p>
+        <p>Come and be part of our story.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <Image src={oldPhoto} alt="Historic black and white photograph of the Glencairn Valley" widths={[480, 855]} sizes="(min-width: 60rem) 50vw, 100vw" />
+        <Image src={sketch} alt="Welcome Glen Farmhouse logo: a line drawing of the farmhouse and its tree" style="max-width: 16rem; margin: 2rem auto 0" />
+      </div>
+      <div>
+        <h2>The History of Welcome Glen</h2>
+        <p><a href="https://www.google.com/search?kgmid=%2Fg%2F11yd69ql37">Welcome Glen (historically known as <strong>Welcome Cottage</strong> or <strong>Welcome Farm</strong>)</a> is an early 19th-century Cape Dutch homestead in Welcome Glen in the Glencairn Valley, Cape Town. Built around 1810 - 1812 it has transitioned from a colonial farmstead and family estate into a restored community hub.</p>
+
+        <h3>Early 19th Century &amp; Farming Roots</h3>
+        <ul>
+          <li><strong>Land Grant &amp; Construction:</strong> Around 1810–1811, the property was leased and granted in perpetual quitrent to <strong>Johannes Henricus Brand</strong>, Deputy Fiscal (and later Government Resident and Court of Justice member) in Simon's Town. The homestead and outbuildings were built in Cape Dutch style around 1810–1812 (with some sources noting 1812–1815), following earlier occupation of nearby "loan place" land by Christoffel Brand in the 1790s.</li>
+          <li><strong>Farm &amp; Watermill:</strong> The farm produced vegetables, flowers, tanning bark, dairy, and corn. Around 1820, Brand built a watermill on the Else (Elsje's) River that operated until at least 1842, grinding wheat brought by local farmers for a nearby bakery.</li>
+          <li><strong>Brand Family Connections:</strong> Brand's son Christoffel became the first Speaker of the Cape House of Assembly, his grandson Johannes Henricus Brand became the first President of the Orange Free State, and his great-grandson was aviator Sir Quintin Brand.</li>
+        </ul>
+
+        <h3>Later Ownership &amp; Decline</h3>
+        <ul>
+          <li><strong>19th-Century Transfers:</strong> The quitrent grant passed to Simon's Town Harbour Master Thomas B. Woolls in 1828. After Woolls's death and an 1842 auction sale advertisement describing a four-room cottage with outbuildings, Francis Bateman Pinney (Sub-Collector of Customs at Simon's Town) acquired the property.</li>
+          <li><strong>De Villiers Era:</strong> In 1871, the property was purchased by Mrs. N. Albertyn (née De Villiers) and remained with the De Villiers family for over a century.</li>
+          <li><strong>National Monument &amp; Military Acquisition:</strong> The site was declared a national monument in 1969 and again in December 1985 under former National Monuments Council legislation. The South African Navy/Ministry of Defence acquired the surrounding land in the early 1970s (with the cottage parcel expropriated in 1974), and the land was later subdivided into residential plots in 1993.</li>
+          <li><strong>Dereliction:</strong> From 1993 onward, the building fell into disrepair and neglect.</li>
+        </ul>
+
+        <h3>Restoration as Welcome Glen Farmhouse</h3>
+        <ul>
+          <li><strong>Community Revival:</strong> The <strong>Welcome Glen Community Voluntary Association (WGCVA)</strong>, chaired by Conway Lotter, worked with the South African Heritage Resources Agency (SAHRA), the site's custodian and local museums to plan a restoration and secure a lease.</li>
+          <li><strong>Reopening:</strong> After structural and electrical repairs and community fundraising, the restored property officially reopened as the <strong>Welcome Glen Farmhouse</strong> community centre in <strong>July 2025</strong> (at 36 Glenoak Road, Welcome Glen), housing a cafe, trading/stall space, plant nursery, art/display areas, and meeting/event spaces for local residents.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="center">Our Values</h2>
+      <div class="cards">
+        {values.map((v) => <article class="card"><h3>{v.title}</h3><p>{v.body}</p></article>)}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/farmhouse/hero.jpeg';
+import f1 from '../assets/farmhouse/1.jpeg';
+import f2 from '../assets/farmhouse/2.jpeg';
+import f3 from '../assets/farmhouse/3.jpeg';
+import f4 from '../assets/farmhouse/4.jpeg';
+import f5 from '../assets/farmhouse/5.jpeg';
+
+// shortcut: stock photos carried over from the old site, swap for real Farmhouse photos
+const gallery = [
+  { src: f1, alt: 'A crowd gathered around a fire at night' },
+  { src: f2, alt: 'People in matching red shirts seated together at an event' },
+  { src: f3, alt: 'Neighbours greeting each other with a high five' },
+  { src: f4, alt: 'A community meeting held in the shade of trees' },
+  { src: f5, alt: 'An evening gathering outdoors under string lights' },
+];
+
+const pillars = [
+  { title: 'Community Safety', body: 'Join the Neighbourhood Watch and enjoy the safety of a connected community.' },
+  { title: 'Social Support & Youth', body: 'Engage in youth programs and social support, building bonds across generations.' },
+  { title: 'Markets & Events', body: 'Enjoy local markets and family events that bring us together.' },
+];
+---
+<Base title="The Farmhouse | Welcome Glen" description="The heart of our community: safety, social support, youth, markets and events at the Welcome Glen Farmhouse.">
+  <section class="hero short">
+    <Image src={hero} alt="A large group of people seated together outdoors at a community gathering" loading="eager" widths={[800, 1280, 1600]} sizes="100vw" />
+    <div class="wrap">
+      <p>Where neighbours become friends.</p>
+      <h1>Welcome to Welcome Glen.</h1>
+      <p>Experience the warmth and vibrance of Welcome Glen.</p>
+    </div>
+  </section>
+
+  <section class="cream">
+    <div class="wrap">
+      <h2 class="center">The Heart of Our Community</h2>
+      <div class="cards">
+        {pillars.map((p) => <article class="card"><h3>{p.title}</h3><p>{p.body}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>Join Us at the Farmhouse!</h2>
+      <p>Come for coffee. Stay for the community.</p>
+      <a class="button" href="#contact">Visit the Farmhouse</a>
+      <ul class="gallery" style="margin-top: 2.5rem">
+        {gallery.map((g) => <li><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(min-width: 60rem) 20vw, 50vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,87 @@
+:root {
+  --mint: #88c8b2;
+  --cream: #f4f1e6;
+  --peach: #e3bba0;
+  --ink: #2a2a2a;
+  --muted: #575757;
+  --wrap: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1.0625rem/1.65 'Noto Sans', Helvetica, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2, h3 { font-family: Poppins, Helvetica, sans-serif; line-height: 1.25; margin: 0 0 .6em; }
+h1, h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 4rem 0; }
+.cream { background: var(--cream); }
+.center { text-align: center; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem 1rem; }
+
+/* Header sits over each page's hero photo; the white logo needs the dark backdrop */
+.site-header {
+  position: absolute; inset: 0 0 auto; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  background: linear-gradient(rgba(0, 0, 0, .55), transparent);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.site-header nav a {
+  color: #fff; text-decoration: none; font-family: Poppins, sans-serif; font-weight: 700;
+  padding: .25rem 0; border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover, .site-header nav a[aria-current] { border-color: var(--mint); }
+
+.hero {
+  position: relative; min-height: min(80vh, 44rem); display: grid; place-items: center;
+  color: #fff; text-align: center; overflow: hidden;
+}
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+.hero .wrap { position: relative; z-index: 1; padding-top: 6rem; padding-bottom: 3rem; max-width: 46rem; }
+.hero.short { min-height: min(55vh, 30rem); }
+.hero p { font-size: 1.2rem; }
+
+.button {
+  display: inline-block; background: var(--mint); color: var(--ink); text-decoration: none;
+  font-family: Poppins, sans-serif; font-weight: 700; padding: .8rem 1.6rem; border-radius: 999px;
+}
+.button:hover { background: var(--peach); }
+
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { background: #fff; padding: 1.75rem; border-radius: 1rem; box-shadow: 0 4px 20px rgba(20, 22, 40, .08); }
+.card h3 { color: var(--ink); }
+.cream .card { border-top: 4px solid var(--mint); }
+
+.gallery { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); padding: 0; list-style: none; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+
+.split { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.split img { border-radius: 1rem; }
+
+details { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+summary { cursor: pointer; font-family: Poppins, sans-serif; font-weight: 700; font-size: 1.1rem; }
+details p { margin: .75rem 0 0; color: var(--muted); }
+
+.prose { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.prose h2 { font-size: 1.6rem; margin-top: 2rem; }
+
+.site-footer { background: var(--ink); color: #fff; padding: 3rem 0; }
+.site-footer address { font-style: normal; margin-bottom: 1.5rem; }
+.site-footer .legal { font-size: .9rem; opacity: .8; }
+
+/* Pages without a hero photo still need the header readable */
+.plain .site-header { position: static; background: var(--ink); }

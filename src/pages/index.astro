@@ -1,16 +1,72 @@
 ---
----
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/home-hero.jpg';
+import g1 from '../assets/gallery/1.jpg';
+import g2 from '../assets/gallery/2.jpg';
+import g3 from '../assets/gallery/3.jpg';
+import g4 from '../assets/gallery/4.jpg';
+import g5 from '../assets/gallery/5.jpg';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const gallery = [
+  { src: g1, alt: 'Neighbours picnicking on the grass under the trees, with gazebos set up behind' },
+  { src: g2, alt: 'Sun setting over the mountains above the homes of Welcome Glen' },
+  { src: g3, alt: 'A house covered in Christmas lights at night, with neighbours gathered outside' },
+  { src: g4, alt: 'Golden sunset over the Glencairn Valley' },
+  { src: g5, alt: 'A peacock perched on a wooden balcony railing against the mountain' },
+];
+
+const testimonials = [
+  { title: 'Living at Welcome Glen feels like family.', body: 'The farmhouse gatherings, friendly neighbours, and peaceful gardens make every day warm, welcoming, and truly home.' },
+  { title: 'Welcome Glen is a gem.', body: 'The historic farmhouse, lovely events, and caring community give us comfort, connection, and joy all year round.' },
+  { title: 'Everything here feels thoughtful', body: 'From morning walks to farmhouse teas, everything here feels thoughtful. Welcome Glen is friendly, and full of heart.' },
+];
+
+const faqs = [
+  ['What services does the Welcome Glen Farmhouse provide?', 'The Welcome Glen Farmhouse offers a café, a farm stall with local produce, a nursery, arts and crafts shop, meeting space, and hosts various workshops.'],
+  ['How can I get involved in the community?', 'You can volunteer at the farmhouse, participate in community events, join local clubs, or support local businesses and initiatives.'],
+  ['Are there any upcoming events in Welcome Glen?', 'Yes! We host regular events such as the First Friday Market, Potjie Competition, and community fun days. Check our Events page for the latest details.'],
+  ['What are the opening hours of the Farmhouse?', 'The Welcome Glen Farmhouse is open Monday to Thursday from 9 AM to 3 PM, Friday from 9 AM to 6 PM, and Saturday and Sunday from 9 AM to 3 PM.'],
+  ['Can I book the Farmhouse for my event?', 'Yes, the Farmhouse is available for hire for meetings, workshops, and family celebrations. Please contact us for availability and rates.'],
+  ['How do I find local services in Welcome Glen?', 'You can explore our Local Services Directory that lists trusted businesses, trades, and health services operating in the area.'],
+];
+---
+<Base>
+  <section class="hero">
+    <Image src={hero} alt="The mosaic Welcome Glen sign among indigenous gardens, with homes and mountains behind" loading="eager" widths={[800, 1280, 1920]} sizes="100vw" />
+    <div class="wrap">
+      <h1>Welcome to Welcome Glen.</h1>
+      <p>A small village with a big heart, tucked into Glencairn Valley between Fish Hoek and Simon's Town.</p>
+      <p>Built around a 200 year old farmhouse, kept alive by the people who live here.</p>
+    </div>
+  </section>
+
+  <section class="cream center">
+    <div class="wrap">
+      <h2>Come for coffee. Stay for the community.</h2>
+      <p>Visit us at 36 Glenoak Road, Welcome Glen and explore all we have to offer.</p>
+      <a class="button" href="/the-farmhouse">Visit the Farmhouse</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="center">Our Community</h2>
+      <div class="cards">
+        {testimonials.map((t) => (
+          <article class="card"><h3>{t.title}</h3><p>{t.body}</p></article>
+        ))}
+      </div>
+      <ul class="gallery" style="margin-top: 2.5rem">
+        {gallery.map((g) => <li><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(min-width: 60rem) 20vw, 50vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cream">
+    <div class="wrap" style="max-width: 46rem">
+      <h2 class="center">FAQs</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+</Base>

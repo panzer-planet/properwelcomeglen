@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; plain?: boolean; }
+const {
+  plain = false,
+  title = 'Welcome Glen Community | Farmhouse & Local Services in Glencairn, Cape Town',
+  description = "A small village with a big heart, tucked into Glencairn Valley between Fish Hoek and Simon's Town.",
+} = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/our-history', label: 'Our History' },
+  { href: '/the-farmhouse', label: 'The Farmhouse' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@400;700&display=swap" />
+</head>
+<body class:list={{ plain }}>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a href="/" class="logo"><Image src={logo} alt="Welcome Glen" loading="eager" /></a>
+    <nav aria-label="Main">
+      {nav.map(({ href, label }) => (
+        <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <address>
+        36 Glenoak Road, Welcome Glen<br />Simon's Town 7975<br />
+        +27 21 123 4567<br />
+        <a href="mailto:welcome@welcomeglen.co.za">welcome@welcomeglen.co.za</a>
+      </address>
+      <p class="legal"><a href="/legal-notice">Legal Notice</a> | <a href="/privacy">Privacy Policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
