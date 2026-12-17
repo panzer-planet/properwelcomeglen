@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# welcomeglen.co.za
 
-```sh
-npm create astro@latest -- --template minimal
+Astro site, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+
+## Develop (Windows, no WSL)
+
+Needs Node 22.23.4 or newer (installed with `winget install OpenJS.NodeJS.LTS`).
+
+```powershell
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+CI builds with Node 26 (set in the workflow). Keep it in step with your local Node.
 
-## 🚀 Project Structure
+## Going live: DNS (not done yet)
 
-Inside of your Astro project, you'll see the following folders and files:
+`welcomeglen.co.za` still points at the old host (`129.232.213.250`). To switch to GitHub Pages:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+1. **Pages must be available for this repo.** On a free GitHub plan Pages only works for **public** repos.
+   Either make the repo public (`gh repo edit --visibility public --accept-visibility-change-consequences`)
+   or upgrade to GitHub Pro.
+2. **Re-enable Pages from Actions with the custom domain** (if it was switched off):
+   ```powershell
+   gh api -X POST repos/panzer-planet/properwelcomeglen/pages -f build_type=workflow
+   gh api -X PUT  repos/panzer-planet/properwelcomeglen/pages -f cname=welcomeglen.co.za
+   gh workflow run deploy.yml
+   ```
+3. **At the DNS provider**, replace the apex `A` record (`129.232.213.250`) with GitHub's four:
+   ```
+   welcomeglen.co.za      A      185.199.108.153
+   welcomeglen.co.za      A      185.199.109.153
+   welcomeglen.co.za      A      185.199.110.153
+   welcomeglen.co.za      A      185.199.111.153
+   www.welcomeglen.co.za  CNAME  panzer-planet.github.io
+   ```
+   Optional IPv6 (`AAAA`): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+   Leave MX/TXT (email) records alone.
+4. **Check it**: `Resolve-DnsName welcomeglen.co.za` should show the 185.199.x.153 addresses.
+   Propagation can take up to a few hours.
+5. **Turn on HTTPS**: repo Settings → Pages → tick "Enforce HTTPS" once the certificate is issued.
+6. Recommended: verify the domain under your GitHub account (Settings → Pages → Add a domain).
+   This stops anyone else from claiming it for their own Pages site.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`public/CNAME` already holds the domain, so every deploy keeps it.
